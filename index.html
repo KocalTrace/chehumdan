@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko" data-mode="web">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>체험단 모아</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <h1>체험단 모아</h1>
+    <nav role="tablist" aria-label="화면">
+      <button role="tab" data-view="browse">모아보기</button>
+      <button role="tab" data-view="mine">내 체험단 <span class="num" id="mineCount"></span></button>
+      <button role="tab" data-view="cal">캘린더</button>
+      <button role="tab" data-view="links" hidden>사이트 바로가기</button>
+    </nav>
+    <span class="stamp" id="stamp"></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="browse">
+    <div class="chips" id="siteChips" role="group" aria-label="사이트"></div>
+    <div class="filters">
+      <input type="search" id="q" placeholder="가게, 지역, 제공내역 검색" aria-label="검색">
+      <select id="fRegion" aria-label="지역"></select>
+      <select id="fType" aria-label="유형"></select>
+      <select id="fChannel" aria-label="채널"></select>
+      <select id="fSort" aria-label="정렬">
+        <option value="deadline">마감 빠른 순</option>
+        <option value="ratio">경쟁률 낮은 순</option>
+        <option value="recruit">많이 뽑는 순</option>
+        <option value="point">포인트 높은 순</option>
+      </select>
+      <label class="check"><input type="checkbox" id="fHide"> 찜·신청한 것 숨기기</label>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <button class="btn more" id="more">더 보기</button>
+    <div class="note" id="siteNote"></div>
+  </section>
+
+  <section id="links" hidden>
+    <p class="count">사이트에서 마음에 드는 체험단을 찾으면 주소를 복사해서 직접 추가에 붙여 넣으세요.</p>
+    <div class="rows" id="linkList"></div>
+  </section>
+
+  <section id="mine" hidden>
+    <div class="bar">
+      <h2>챙길 일</h2>
+      <button class="btn primary" id="add">직접 추가</button>
+    </div>
+    <div id="todo"></div>
+    <div id="lists"></div>
+    <div class="note">
+      <p>내 체험단 기록은 이 기기의 이 브라우저에만 저장돼요. 가끔 백업해 두세요.</p>
+      <button class="btn" id="backup">백업 저장</button>
+      <button class="btn" id="restore">백업 불러오기</button>
+      <input type="file" id="restoreFile" accept=".json" hidden>
+    </div>
+  </section>
+
+  <section id="cal" hidden>
+    <div class="bar">
+      <button class="btn" id="prev" aria-label="이전 달">‹</button>
+      <h2 id="month"></h2>
+      <button class="btn" id="next" aria-label="다음 달">›</button>
+      <button class="btn" id="today">오늘</button>
+      <span class="grow"></span>
+      <button class="btn" id="ics">휴대폰 캘린더용 파일 저장</button>
+    </div>
+    <p class="legend"><span class="ev visit">방문</span><span class="ev review">리뷰 마감</span><span class="ev apply">신청 마감 (찜)</span></p>
+    <div class="cal" id="calGrid"></div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="form">
+    <h2 id="dlgTitle"></h2>
+    <label class="full">이름<input name="title" required maxlength="120"></label>
+    <label>사이트<select name="site"></select></label>
+    <label>상태<select name="status"></select></label>
+    <label>방문·체험 날짜<input type="date" name="visit"></label>
+    <label>시간<input type="time" name="time"></label>
+    <label>리뷰 마감일<input type="date" name="review"></label>
+    <label>신청 마감일<input type="date" name="deadline"></label>
+    <label class="full">제공내역<input name="offer" maxlength="300"></label>
+    <label class="full">캠페인 주소<input type="url" name="url" placeholder="https://"></label>
+    <label class="full">메모<textarea name="memo" rows="3" placeholder="예약 연락처, 필수 키워드, 사진 장수 등"></textarea></label>
+    <div class="actions full">
+      <button type="button" class="btn danger" id="del">삭제</button>
+      <span class="grow"></span>
+      <button type="button" class="btn" id="cancel">취소</button>
+      <button type="submit" class="btn primary">저장</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
